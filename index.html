@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      El Procesador de Palabras de los Dioses - Análisis Multidimensional
+    </title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para lectura cómoda y VT323 para la terminal retro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome para Iconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["VT323", "monospace"],
+            },
+            colors: {
+              terminal: {
+                glow: "#39ff14",
+                bg: "#0a0f0d",
+                darkGreen: "#052e16",
+                card: "#111827",
+              },
+            },
+            boxShadow: {
+              "neon-green": "0 0 15px rgba(57, 255, 20, 0.4)",
+              "neon-amber": "0 0 15px rgba(245, 158, 11, 0.4)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .crt-scanlines {
+        background:
+          linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+          linear-gradient(
+            90deg,
+            rgba(255, 0, 0, 0.06),
+            rgba(0, 255, 0, 0.02),
+            rgba(0, 0, 255, 0.06)
+          );
+        background-size:
+          100% 4px,
+          6px 100%;
+      }
+      .text-glow {
+        text-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+      }
+      .text-glow-amber {
+        text-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+      }
+    </style>
+  </head>
+  <body class="bg-[#030712] text-gray-100 font-sans antialiased min-h-screen">
+    <!-- Header / Barra de Navegación -->
+    <header
+      class="border-b border-gray-800 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center space-x-3">
+          <div
+            class="w-8 h-8 rounded-md bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30"
+          >
+            <span class="font-mono text-emerald-400 font-bold text-xl"
+              >&gt;_</span
+            >
+          </div>
+          <span class="font-bold text-lg tracking-wider text-white"
+            >PROCESADOR DE 
+            LOS DIOSES SK</span
+          >
+        </div>
+        <nav class="hidden md:flex space-x-4 text-sm font-medium text-gray-400">
+          <a href="#analisis" class="hover:text-emerald-400 transition-colors"
+            >Análisis Crítico</a
+          >
+          <a
+            href="#dimensiones"
+            class="hover:text-emerald-400 transition-colors"
+            >Universos Paralelos</a
+          >
+          <a href="#simulador" class="hover:text-emerald-400 transition-colors"
+            >La Terminal Interactiva</a
+          >
+          <a href="#tecnologia" class="hover:text-emerald-400 transition-colors"
+            >Comparativa 1983 vs 2026</a
+          >
+          <a href="#ingenieria" class="hover:text-emerald-400 transition-colors"
+            >Telecom & Construcción</a
+          >
+        </nav>
+        <button
+          onclick="descargarTextoCompleto()"
+          class="bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-lg shadow-emerald-900/30 flex items-center space-x-2"
+        >
+          <i class="fa-solid fa-download"></i>
+          <span>Descargar Cuento (.TXT)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HÉROE / BANNER PRINCIPAL (LETRERO ALTAMENTE NITIDO Y LEGIBLE A DISTANCIA) -->
+    <section
+      class="relative overflow-hidden bg-gradient-to-b from-gray-950 to-[#030712] py-20 border-b border-gray-950"
+    >
+      <div
+        class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(16,185,129,0.08),transparent_50%)]"
+      ></div>
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
+      >
+        <!-- CONTENEDOR DE LETRERO SOLICITADO (Nítido, elegante, legible a gran distancia) -->
+        <div
+          class="inline-block bg-black/60 border-2 border-emerald-500 rounded-2xl px-8 py-6 mb-8 shadow-2xl shadow-emerald-950 max-w-3xl mx-auto backdrop-blur-md"
+        >
+          <p
+            class="text-xs font-mono text-emerald-400 uppercase tracking-[0.4em] mb-2 font-semibold"
+          >
+            ADVERTENCIA DEL ESPACIO DE VARIABLES
+          </p>
+          <h1
+            class="text-3xl md:text-5xl font-extrabold text-white font-mono tracking-tight leading-tight uppercase"
+            style="text-shadow: 0 0 20px rgba(16, 185, 129, 0.4)"
+          >
+            ¿Y si pudieras reescribir la realidad con un simple golpe de
+            teclado?
+          </h1>
+          <div class="w-24 h-1 bg-emerald-500 mx-auto my-4 rounded-full"></div>
+          <p
+            class="text-sm md:text-base text-gray-300 font-light max-w-xl mx-auto"
+          >
+            "La escritura no es solo una representación; es una fuerza de
+            construcción aditiva universal. Lo que se borra deja de existir, lo
+            que se inserta se materializa."
+          </p>
+        </div>
+
+        <p
+          class="text-lg text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed font-light"
+        >
+          Análisis multidimensional de
+          <strong class="text-white"
+            >«El Procesador de Palabras de los Dioses»</strong
+          >, la obra maestra de Stephen King donde los límites entre el hardware
+          analógico, la metafísica cuántica y los anhelos humanos se
+          desintegran.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <a
+            href="#simulador"
+            class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-emerald-500/20 transition-all flex items-center space-x-2"
+          >
+            <i class="fa-solid fa-terminal"></i>
+            <span>Iniciar Simulador Cuántico</span>
+          </a>
+          <a
+            href="#analisis"
+            class="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-lg border border-gray-700 transition-all"
+          >
+            Leer Análisis Crítico
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <!-- SECCIÓN 1: ANÁLISIS DE PRINCIPIOS, VALORES Y FUNDAMENTOS -->
+      <section id="analisis" class="mb-20 scroll-mt-20">
+        <div class="flex items-center space-x-3 mb-8">
+          <div
+            class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+          >
+            <i class="fa-solid fa-scale-balanced text-xl"></i>
+          </div>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">
+            Principios, Valores y Fundamentos Éticos
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Tarjeta 1: Justicia Distributiva -->
+          <div
+            class="bg-gray-900/40 p-6 rounded-2xl border border-gray-800 hover:border-emerald-500/30 transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="text-emerald-400 font-mono text-xs uppercase tracking-wider mb-2"
+              >
+                Fundamento Principal
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">
+                Justicia Distributiva e Inconsciente
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                Richard Hagstrom representa al arquetipo del hombre "bueno" cuya
+                bondad linda con la pasividad destructiva. La trama explora cómo
+                el universo busca un equilibrio natural (entropía moral) cuando
+                el mérito propio se enfrenta al abuso sistemático.
+              </p>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-gray-800/80 text-xs text-gray-500"
+            >
+              <i class="fa-solid fa-quote-left mr-1"></i> "Me gustaría pensar
+              que ocurrió de otro modo, pero tal vez es mejor no mentirse
+              respecto a cosas como la cobardía."
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: La Moneda del Amor Filial -->
+          <div
+            class="bg-gray-900/40 p-6 rounded-2xl border border-gray-800 hover:border-emerald-500/30 transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="text-emerald-400 font-mono text-xs uppercase tracking-wider mb-2"
+              >
+                Valores Nucleares
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">
+                Amor Filial vs. Desidia Familiar
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                La máquina es un testamento de amor de Jon hacia su tío, el
+                único adulto que reconoció su genialidad. Este lazo trasciende
+                la muerte del chico. En contraste directo está Seth (el hijo de
+                Richard), que drena recursos económicos y afectivos destruyendo
+                música y juguetes sin construir jamás nada.
+              </p>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-gray-800/80 text-xs text-gray-500"
+            >
+              <i class="fa-solid fa-quote-left mr-1"></i> "El muchacho era lo
+              más parecido a un genio electrónico... le quería mucho."
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Escapismo Ético -->
+          <div
+            class="bg-gray-900/40 p-6 rounded-2xl border border-gray-800 hover:border-emerald-500/30 transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="text-emerald-400 font-mono text-xs uppercase tracking-wider mb-2"
+              >
+                Conflicto Ético
+              </div>
+              <h3 class="text-xl font-bold text-white mb-3">
+                La Culpa y el Escapismo Divino
+              </h3>
+              <p class="text-gray-400 text-sm leading-relaxed">
+                ¿Es correcto borrar de la existencia a personas vivas para
+                reconstruir un hogar idílico? La historia no condena a Richard;
+                en su lugar, sugiere que el libre albedrío humano flaquea ante
+                el dolor del abuso continuo, convirtiendo el "borrado" en un
+                acto de autopreservación, no de maldad.
+              </p>
+            </div>
+            <div
+              class="mt-6 pt-4 border-t border-gray-800/80 text-xs text-gray-500"
+            >
+              <i class="fa-solid fa-quote-left mr-1"></i> "Tenga cuidado. Un
+              chico no es más que un chico... y el amor puede estar mal
+              dirigido."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: DIMENSIONES PARALELAS Y SIMULACIÓN DE REALIDADES -->
+      <section id="dimensiones" class="mb-20 scroll-mt-20">
+        <div class="flex items-center space-x-3 mb-8">
+          <div
+            class="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20"
+          >
+            <i class="fa-solid fa-shuffle text-xl"></i>
+          </div>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">
+            Simulación de Dimensiones Paralelas
+          </h2>
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-gray-950 to-gray-900 rounded-3xl p-8 border border-gray-800 relative overflow-hidden"
+        >
+          <div
+            class="absolute right-0 top-0 w-1/3 h-full bg-[radial-gradient(circle_at_80%_20%,rgba(245,158,11,0.06),transparent_50%)]"
+          ></div>
+
+          <p class="text-gray-300 leading-relaxed mb-8">
+            Stephen King plantea una estructura donde coexisten dos dimensiones
+            asimétricas que se intercambian mediante la "edición semántica" de
+            la realidad. Esta manipulación rompe con la termodinámica
+            convencional e introduce la teoría del entrelazamiento de realidades
+            paralelas:
+          </p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
+            <!-- Dimensión de Origen -->
+            <div class="bg-black/50 p-6 rounded-2xl border border-red-500/20">
+              <div
+                class="flex items-center space-x-2 text-red-400 mb-4 font-mono text-sm"
+              >
+                <span
+                  class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"
+                ></span>
+                <span>DIMENSIÓN A: EL HOGAR HOSTIL (Nativa)</span>
+              </div>
+              <ul class="space-y-3 text-sm text-gray-400">
+                <li class="flex items-start">
+                  <i
+                    class="fa-solid fa-circle-xmark text-red-500/60 mt-1 mr-2 text-xs"
+                  ></i>
+                  <span
+                    ><strong>Richard Hagstrom:</strong> Sometido, frustrado en
+                    sus sueños literarios, con el espíritu roto.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i
+                    class="fa-solid fa-circle-xmark text-red-500/60 mt-1 mr-2 text-xs"
+                  ></i>
+                  <span
+                    ><strong>Lina (Esposa):</strong> Amargada, consumidora de
+                    noveluchas, demandante de lujos que nunca apoyó
+                    conseguir.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i
+                    class="fa-solid fa-circle-xmark text-red-500/60 mt-1 mr-2 text-xs"
+                  ></i>
+                  <span
+                    ><strong>Seth (Hijo):</strong> Apático, destruye sus
+                    costosas guitarras tocando acordes feos y átonos.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Dimensión Reescrita -->
+            <div
+              class="bg-black/50 p-6 rounded-2xl border border-emerald-500/20"
+            >
+              <div
+                class="flex items-center space-x-2 text-emerald-400 mb-4 font-mono text-sm"
+              >
+                <span
+                  class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"
+                ></span>
+                <span>DIMENSIÓN B: LA FAMILIA PERDIDA (Alcanzada)</span>
+              </div>
+              <ul class="space-y-3 text-sm text-gray-400">
+                <li class="flex items-start">
+                  <i
+                    class="fa-solid fa-circle-check text-emerald-500/60 mt-1 mr-2 text-xs"
+                  ></i>
+                  <span
+                    ><strong>Belinda (Pareja Ideal):</strong> Quien
+                    originalmente amó a Richard antes de ser sometida por el
+                    violento de su hermano Roger.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i
+                    class="fa-solid fa-circle-check text-emerald-500/60 mt-1 mr-2 text-xs"
+                  ></i>
+                  <span
+                    ><strong>Jon (Hijo Idealizado):</strong> El joven genio de
+                    ojos claros que idolatra a su "Tío Richard" y le entrega el
+                    código maestro cósmico.</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i
+                    class="fa-solid fa-circle-check text-emerald-500/60 mt-1 mr-2 text-xs"
+                  ></i>
+                  <span
+                    ><strong>La Moneda Wells Fargo:</strong> El puente tangible
+                    de transferencia de masa pura entre las dos dimensiones
+                    alternativas.</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="mt-8 bg-gray-950 p-4 rounded-xl text-center border border-gray-800"
+          >
+            <span
+              class="text-xs font-mono text-amber-500 uppercase tracking-widest block mb-1"
+              >El Mecanismo de Colapso Dimensional</span
+            >
+            <p class="text-sm text-gray-400">
+              Al oprimir
+              <kbd
+                class="px-2 py-0.5 bg-gray-800 text-white rounded text-xs font-mono"
+                >EXECUTE</kbd
+              >, Richard no reescribe la mente de sus parientes; colapsa la
+              función de onda cósmica, intercambiando las coordenadas físicas
+              entre la dimensión <strong class="text-white">A</strong> y la
+              dimensión <strong class="text-white">B</strong> en el espacio de
+              Hilbert.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: SIMULADOR INTERACTIVO DEL PROCESADOR DE LOS DIOSES -->
+      <section id="simulador" class="mb-20 scroll-mt-20">
+        <div class="flex items-center justify-between mb-8">
+          <div class="flex items-center space-x-3">
+            <div
+              class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+            >
+              <i class="fa-solid fa-keyboard text-xl"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold text-white tracking-tight">
+              Simulador Interactivo Cuántico
+            </h2>
+          </div>
+          <div
+            class="hidden sm:flex items-center space-x-2 text-xs font-mono text-gray-500"
+          >
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"
+            ></span>
+            <span>NÚCLEO ACTIVO: EMULADOR JON-IBM</span>
+          </div>
+        </div>
+
+        <!-- TERMINAL DEL PROCESADOR (CON CRTSCANLINES Y ESTILO INMERSIVO) -->
+        <div
+          class="bg-terminal-bg rounded-3xl border border-emerald-500/40 shadow-neon-green overflow-hidden relative"
+        >
+          <!-- Capa CRT de líneas de barrido -->
+          <div
+            class="absolute inset-0 pointer-events-none crt-scanlines z-10"
+          ></div>
+
+          <!-- Cabecera de la Terminal -->
+          <div
+            class="bg-terminal-darkGreen/60 border-b border-emerald-500/30 px-6 py-4 flex items-center justify-between relative z-20"
+          >
+            <div class="flex items-center space-x-2">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+            <span
+              class="font-mono text-emerald-400 text-xs font-bold tracking-widest text-glow"
+              >WANG TERMINAL CUSTOM HARDWARE REVISION v1.983</span
+            >
+            <span
+              class="text-xs font-mono text-emerald-500 bg-emerald-950 border border-emerald-500/30 px-2.5 py-1 rounded"
+              >MEMORIA: ESTABLE</span
+            >
+          </div>
+
+          <!-- Pantalla Terminal -->
+          <div class="p-6 md:p-8 font-mono text-emerald-400 relative z-20">
+            <!-- Mensaje Inicial de Jon -->
+            <div
+              class="mb-8 border border-emerald-500/20 bg-emerald-950/20 p-4 rounded-xl"
+            >
+              <p class="text-emerald-500 text-glow font-bold mb-1">
+                ¡FELIZ CUMPLEAÑOS, TÍO RICHARD! JON.
+              </p>
+              <p class="text-xs text-emerald-600">
+                SISTEMA LISTO PARA COMPRESIÓN DE VARIABLES COGNITIVAS Y
+                MATERIALES.
+              </p>
+            </div>
+
+            <!-- Estado Actual de la Realidad Simulada -->
+            <div class="mb-8">
+              <span
+                class="text-xs uppercase text-emerald-600 tracking-widest block mb-3"
+                >&gt; VARIABLES EN MEMORIA DE LA REALIDAD ACTUAL:</span
+              >
+              <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+                id="realidad-variables"
+              >
+                <!-- Var 1 -->
+                <div
+                  class="bg-emerald-950/20 border border-emerald-500/30 p-4 rounded-xl flex items-center justify-between"
+                  id="var-lina"
+                >
+                  <div>
+                    <span class="text-xs text-emerald-600 block"
+                      >Sujeto_Esposa</span
+                    >
+                    <span class="text-sm font-bold text-white"
+                      >LINA HAGSTROM</span
+                    >
+                  </div>
+                  <span
+                    class="bg-red-950 border border-red-500/40 text-red-400 text-[10px] px-2 py-0.5 rounded font-bold"
+                    >ESTADO: INCOMODO</span
+                  >
+                </div>
+                <!-- Var 2 -->
+                <div
+                  class="bg-emerald-950/20 border border-emerald-500/30 p-4 rounded-xl flex items-center justify-between"
+                  id="var-seth"
+                >
+                  <div>
+                    <span class="text-xs text-emerald-600 block"
+                      >Sujeto_Hijo</span
+                    >
+                    <span class="text-sm font-bold text-white"
+                      >SETH HAGSTROM</span
+                    >
+                  </div>
+                  <span
+                    class="bg-red-950 border border-red-500/40 text-red-400 text-[10px] px-2 py-0.5 rounded font-bold"
+                    >ESTADO: RUIDOSO</span
+                  >
+                </div>
+                <!-- Var 3 -->
+                <div
+                  class="bg-emerald-950/20 border border-emerald-500/30 p-4 rounded-xl flex items-center justify-between"
+                  id="var-foto"
+                >
+                  <div>
+                    <span class="text-xs text-emerald-600 block"
+                      >Objeto_Decorativo</span
+                    >
+                    <span class="text-sm font-bold text-white"
+                      >RETRATO DE LINA</span
+                    >
+                  </div>
+                  <span
+                    class="bg-emerald-900/60 border border-emerald-500/40 text-emerald-400 text-[10px] px-2 py-0.5 rounded font-bold"
+                    >ESTADO: COLGADO</span
+                  >
+                </div>
+                <!-- Var 4 -->
+                <div
+                  class="bg-emerald-950/10 border border-emerald-900/40 p-4 rounded-xl flex items-center justify-between opacity-40 transition-all duration-500"
+                  id="var-monedas"
+                >
+                  <div>
+                    <span class="text-xs text-emerald-600 block"
+                      >Objeto_Materia</span
+                    >
+                    <span class="text-sm font-bold text-white"
+                      >MONEDAS ORO WellsFargo</span
+                    >
+                  </div>
+                  <span
+                    class="bg-gray-900 border border-gray-800 text-gray-500 text-[10px] px-2 py-0.5 rounded font-bold"
+                    >ESTADO: INEXISTENTE</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Entradas de Control / Consola de Comandos -->
+            <div class="border-t border-emerald-500/20 pt-6">
+              <label
+                class="text-xs text-emerald-600 block mb-2 uppercase tracking-widest"
+                >&gt; LÍNEA DE ENTRADA CUÁNTICA:</label
+              >
+              <div class="flex flex-col md:flex-row gap-4 items-stretch">
+                <div class="relative flex-1">
+                  <span class="absolute left-4 top-3.5 text-emerald-400 text-lg"
+                    >&gt;</span
+                  >
+                  <input
+                    type="text"
+                    id="terminal-input"
+                    placeholder="Escribe 'ELIMINAR RETRATO DE LINA' o 'INSERTAR MONEDAS DE ORO'"
+                    class="w-full bg-black border border-emerald-500/40 rounded-xl py-3 pl-8 pr-4 text-emerald-300 font-mono text-lg focus:outline-none focus:border-emerald-500 focus:shadow-neon-green uppercase transition-all placeholder:text-emerald-900 placeholder:text-sm"
+                  />
+                </div>
+                <div class="flex gap-2">
+                  <button
+                    onclick="ejecutarComando('DELET')"
+                    class="bg-red-950 hover:bg-red-900 text-red-400 border border-red-500/40 font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all"
+                  >
+                    [ DELETE ]
+                  </button>
+                  <button
+                    onclick="ejecutarComando('INSERT')"
+                    class="bg-emerald-950 hover:bg-emerald-900 text-emerald-400 border border-emerald-500/40 font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition-all"
+                  >
+                    [ INSERT ]
+                  </button>
+                  <button
+                    onclick="ejecutarComando('EXECUTE')"
+                    class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold px-6 py-2 rounded-xl text-sm uppercase tracking-wider shadow-md shadow-emerald-500/20 transition-all flex items-center space-x-1"
+                  >
+                    <i class="fa-solid fa-play"></i>
+                    <span>EXECUTE</span>
+                  </button>
+                </div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2 text-xs text-emerald-700">
+                <span>Sugerencias rápidas:</span>
+                <button
+                  onclick="copiarComando('ELIMINAR RETRATO DE LINA')"
+                  class="underline hover:text-emerald-500"
+                >
+                  Eliminar Retrato
+                </button>
+                •
+                <button
+                  onclick="copiarComando('ELIMINAR FAMILIA HOSTIL')"
+                  class="underline hover:text-emerald-500"
+                >
+                  Eliminar Familia Hostil
+                </button>
+                •
+                <button
+                  onclick="copiarComando('INSERTAR MONEDAS DE ORO')"
+                  class="underline hover:text-emerald-500"
+                >
+                  Insertar Oro Wells Fargo
+                </button>
+                •
+                <button
+                  onclick="copiarComando('INSERTAR JON Y BELINDA')"
+                  class="underline hover:text-emerald-500"
+                >
+                  Insertar Familia Ideal
+                </button>
+              </div>
+            </div>
+
+            <!-- Bitácora de la Terminal -->
+            <div
+              class="mt-6 bg-black/60 border border-emerald-500/10 rounded-xl p-4 h-36 overflow-y-auto text-xs space-y-2 text-emerald-500/80"
+              id="terminal-log"
+            >
+              <p class="text-emerald-600">
+                [INFO 10:09 AM]: Conexión establecida con el transformador de
+                ferrocarril Lionel.
+              </p>
+              <p class="text-emerald-600">
+                [INFO 10:09 AM]: Estabilización de tubo IBM completada. El
+                cursor está respirando.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: TECNOLOGÍA RETRO VS ACTUALIDAD 2026 -->
+      <section id="tecnologia" class="mb-20 scroll-mt-20">
+        <div class="flex items-center space-x-3 mb-8">
+          <div
+            class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+          >
+            <i class="fa-solid fa-microchip text-xl"></i>
+          </div>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">
+            Evolución de Componentes: 1983 vs. 2026
+          </h2>
+        </div>
+
+        <!-- INFOGRAFÍA COMPARATIVA DE EQUIPAMIENTOS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Columna Izquierda: Los fierros de 1983 de Jon -->
+          <div class="bg-gray-900/40 p-8 rounded-3xl border border-gray-800">
+            <h3
+              class="text-xl font-bold text-emerald-400 mb-6 font-mono flex items-center justify-between"
+            >
+              <span>LA "TECNOLOGÍA BASTARDA" DE 1983</span>
+              <i class="fa-solid fa-wrench"></i>
+            </h3>
+
+            <div class="space-y-6">
+              <!-- Componente 1 -->
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex-shrink-0 flex items-center justify-center text-gray-500"
+                >
+                  <i class="fa-solid fa-tv text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold text-sm">
+                    Tubo de Rayos Catódicos (CRT) IBM
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Pantalla gruesa y pesada de fósforo verde. Utilizaba
+                    tensiones elevadas para proyectar haces de electrones hacia
+                    el cristal. En la obra, emite un zumbido agudo y volutas de
+                    humo por sobrecarga térmica de fluidos dieléctricos.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Componente 2 -->
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex-shrink-0 flex items-center justify-center text-gray-500"
+                >
+                  <i class="fa-solid fa-train text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold text-sm">
+                    Transformador de Tren Eléctrico Lionel
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Un reóstato electromecánico pesado utilizado
+                    tradicionalmente para variar la corriente alterna enviada a
+                    las vías de trenes de juguete. Jon lo utiliza enrollado de
+                    cables, funcionando como fuente reguladora rudimentaria de
+                    energía.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Componente 3 -->
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex-shrink-0 flex items-center justify-center text-gray-500"
+                >
+                  <i class="fa-solid fa-floppy-disk text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold text-sm">
+                    Disquetes de Almacenamiento Rígidos Wang
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Discos magnéticos primarios de alta densidad que, a
+                    diferencia de los disquetes flexibles comunes de la época,
+                    tenían cubiertas extremadamente duras para resistir daños
+                    físicos, "duros como disparos de niño".
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: El equivalente en la era actual (2026) -->
+          <div
+            class="bg-gray-900/40 p-8 rounded-3xl border border-emerald-500/20 shadow-lg shadow-emerald-950/20"
+          >
+            <h3
+              class="text-xl font-bold text-emerald-400 mb-6 font-mono flex items-center justify-between"
+            >
+              <span>LA EQUIVALENCIA DISRUPTIVA EN 2026</span>
+              <i class="fa-solid fa-bolt"></i>
+            </h3>
+
+            <div class="space-y-6">
+              <!-- Componente 1 -->
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-16 h-16 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex-shrink-0 flex items-center justify-center text-emerald-400"
+                >
+                  <i class="fa-solid fa-brain text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold text-sm">
+                    Modelos Generativos Multimodales Avanzados
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    En la actualidad (2026), la edición semántica del texto no
+                    requiere modificar hardware analógico. Modelos como Gemini
+                    2.5 y sistemas de redes neuronales adaptativas interpretan e
+                    interactúan con entornos físicos a través de
+                    representaciones sintácticas precisas y procesamiento
+                    espacial.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Componente 2 -->
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-16 h-16 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex-shrink-0 flex items-center justify-center text-emerald-400"
+                >
+                  <i class="fa-solid fa-microchip text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold text-sm">
+                    Computación Neuromórfica e Interfaces de Borde
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    En lugar de transformadores e imanes manuales para
+                    estabilizar señales de voltaje, los microprocesadores del
+                    2026 emplean reguladores integrados con silicio neuromórfico
+                    que gestionan de forma dinámica los pulsos de energía,
+                    aprendiendo de las fluctuaciones ambientales.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Componente 3 -->
+              <div class="flex items-start space-x-4">
+                <div
+                  class="w-16 h-16 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex-shrink-0 flex items-center justify-center text-emerald-400"
+                >
+                  <i class="fa-solid fa-dna text-2xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-white font-bold text-sm">
+                    Almacenamiento Orgánico y Cuántico
+                  </h4>
+                  <p class="text-xs text-gray-400 mt-1">
+                    Los datos ya no residen en placas magnéticas o silicio
+                    rígido. La ingeniería del 2026 utiliza matrices de cristal
+                    holográfico o ADN sintetizado, garantizando la inmutabilidad
+                    y la permanencia de estados lógicos complejos frente a
+                    radiaciones electromagnéticas.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 5: VÍNCULOS CON LAS TELECOMUNICACIONES, INGENIERÍA Y CONSTRUCCIÓN -->
+      <section id="ingenieria" class="mb-20 scroll-mt-20">
+        <div class="flex items-center space-x-3 mb-8">
+          <div
+            class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+          >
+            <i class="fa-solid fa-tower-cell text-xl"></i>
+          </div>
+          <h2 class="text-3xl font-extrabold text-white tracking-tight">
+            Vínculos con Telecom, Ingeniería y Construcción
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Columna 1: Telecomunicaciones -->
+          <div class="bg-gray-900/20 border border-gray-800 p-6 rounded-2xl">
+            <div
+              class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4"
+            >
+              <i class="fa-solid fa-wifi text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">
+              Telecomunicaciones Cuánticas
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              El procesador funciona como un nodo transceptor interdimensional.
+              En telecomunicaciones modernas (2026), esto evoca las redes de
+              entrelazamiento cuántico directo, donde el cambio de estado de un
+              espín de información en un extremo de la galaxia altera
+              instantáneamente el receptor remoto, sin latencia ni distancias
+              físicas físicas. Es la comunicación de estado absoluto que King
+              anticipaba.
+            </p>
+          </div>
+
+          <!-- Columna 2: Ingeniería -->
+          <div class="bg-gray-900/20 border border-gray-800 p-6 rounded-2xl">
+            <div
+              class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4"
+            >
+              <i class="fa-solid fa-gears text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">
+              Ingeniería de Redundancia y Reciclaje
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Jon Hagstrom encarna la "Ingeniería Basura" o
+              <span class="text-emerald-400">Junk Prototyping</span> de nivel
+              supremo. Combina marcas rivales incompatibles (IBM, Wang, Western
+              Electric) para lograr la interoperabilidad. Hoy en día, la
+              arquitectura de microservicios y sistemas ciberfísicos abiertos en
+              2026 persigue el mismo ideal: romper el bloqueo de proveedores
+              monopólicos para el bien de la infraestructura pública.
+            </p>
+          </div>
+
+          <!-- Columna 3: Construcción -->
+          <div class="bg-gray-900/20 border border-gray-800 p-6 rounded-2xl">
+            <div
+              class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4"
+            >
+              <i class="fa-solid fa-cubes text-lg"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">
+              Construcción Molecular Aditiva
+            </h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Cuando Richard presiona
+              <code class="text-emerald-400 font-mono">EXECUTE</code> para
+              materializar las monedas Wells Fargo, está ordenando un proceso de
+              impresión tridimensional molecular espontánea. En la construcción
+              industrial del 2026, las tecnologías de ensamblaje molecular y los
+              polímeros autocurativos moldeados por ultrasonido permiten
+              levantar estructuras en segundos basados puramente en planos
+              digitales codificados.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Pie de página -->
+    <footer
+      class="bg-gray-950 border-t border-gray-900 py-12 text-center text-xs text-gray-500"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <p>
+          Desarrollado en la plataforma interactiva del año 2026 basándose en la
+          obra escrita por
+          <strong class="text-gray-400">Stephen King</strong> (1983).
+        </p>
+        <p class="text-[10px] text-gray-600">
+          WANG, IBM, Radio Shack, Western Electric, Wells Fargo son marcas
+          registradas de sus respectivos dueños. Este simulador es un tributo
+          sin fines de lucro. X_caadlone_2026. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <!-- SCRIPT DE INTERACCIÓN INTERNA -->
+    <script>
+      // Log inicial
+      function logMsg(msg, isError = false) {
+        const logBox = document.getElementById("terminal-log");
+        const p = document.createElement("p");
+        p.className = isError ? "text-red-400 font-bold" : "text-emerald-500";
+        p.innerHTML = `[REGISTRO ${new Date().toLocaleTimeString()}]: ${msg}`;
+        logBox.appendChild(p);
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      function copiarComando(text) {
+        document.getElementById("terminal-input").value = text;
+        logMsg(`Comando copiado al portapapeles del emulador: "${text}"`);
+      }
+
+      function ejecutarComando(modoOverride = "") {
+        const inputVal = document
+          .getElementById("terminal-input")
+          .value.trim()
+          .toUpperCase();
+
+        if (!inputVal) {
+          logMsg(
+            "ERROR: Ningún comando semántico ingresado en la línea de datos.",
+            true,
+          );
+          return;
+        }
+
+        logMsg(`Procesando instrucción cuántica: "${inputVal}"...`);
+
+        // Simular comandos específicos de la obra
+        if (
+          inputVal.includes("ELIMINAR RETRATO") ||
+          inputVal.includes("DELET RETRATO") ||
+          (inputVal.includes("RETRATO") && modoOverride === "DELET")
+        ) {
+          const varFoto = document.getElementById("var-foto");
+          if (varFoto) {
+            varFoto.style.opacity = "0.2";
+            varFoto.querySelector("span:last-child").className =
+              "bg-red-950 border border-red-500/40 text-red-400 text-[10px] px-2 py-0.5 rounded font-bold";
+            varFoto.querySelector("span:last-child").innerText =
+              "ESTADO: ELIMINADO";
+            logMsg(
+              "ÉXITO: Fotografía borrada de la pared oeste. Coordenadas atómicas reseteadas.",
+            );
+          }
+        } else if (
+          inputVal.includes("INSERTAR MONEDAS") ||
+          inputVal.includes("INSERT MONEDAS") ||
+          (inputVal.includes("MONEDAS") && modoOverride === "INSERT") ||
+          inputVal.includes("ORO")
+        ) {
+          const varMonedas = document.getElementById("var-monedas");
+          if (varMonedas) {
+            varMonedas.style.opacity = "1";
+            varMonedas.className =
+              "bg-emerald-950/20 border border-emerald-500/30 p-4 rounded-xl flex items-center justify-between";
+            varMonedas.querySelector("span:last-child").className =
+              "bg-yellow-950 border border-yellow-500/40 text-yellow-400 text-[10px] px-2 py-0.5 rounded font-bold";
+            varMonedas.querySelector("span:last-child").innerText =
+              "MATERIALIZADAS";
+            logMsg(
+              "ÉXITO: Se han materializado 12 monedas de oro de 1871 marca Wells Fargo sobre el suelo.",
+            );
+          }
+        } else if (
+          inputVal.includes("ELIMINAR FAMILIA HOSTIL") ||
+          inputVal.includes("ELIMINAR LINA Y SETH") ||
+          (inputVal.includes("FAMILIA") && modoOverride === "DELET")
+        ) {
+          const varLina = document.getElementById("var-lina");
+          const varSeth = document.getElementById("var-seth");
+          if (varLina && varSeth) {
+            varLina.style.opacity = "0.1";
+            varSeth.style.opacity = "0.1";
+            varLina.querySelector("span:last-child").innerText = "INEXISTENTE";
+            varSeth.querySelector("span:last-child").innerText = "INEXISTENTE";
+            logMsg(
+              "ADVERTENCIA CRÍTICA: La matriz familiar hostil ha sido removida del plano de coordenadas.",
+            );
+          }
+        } else if (
+          inputVal.includes("INSERTAR JON") ||
+          inputVal.includes("INSERTAR FAMILIA IDEAL") ||
+          (inputVal.includes("FAMILIA") && modoOverride === "INSERT")
+        ) {
+          const varLina = document.getElementById("var-lina");
+          const varSeth = document.getElementById("var-seth");
+          if (varLina && varSeth) {
+            varLina.style.opacity = "1";
+            varSeth.style.opacity = "1";
+            varLina.querySelector("span:last-child").className =
+              "bg-emerald-900/60 border border-emerald-500/40 text-emerald-400 text-[10px] px-2 py-0.5 rounded font-bold";
+            varSeth.querySelector("span:last-child").className =
+              "bg-emerald-900/60 border border-emerald-500/40 text-emerald-400 text-[10px] px-2 py-0.5 rounded font-bold";
+            varLina.querySelector("span:last-child").innerText =
+              "BELINDA (FELIZ)";
+            varSeth.querySelector("span:last-child").innerText =
+              "JONATHAN (ACTIVO)";
+            varLina.querySelector(".text-white").innerText = "BELINDA HAGSTROM";
+            varSeth.querySelector(".text-white").innerText =
+              "JONATHAN HAGSTROM";
+            logMsg(
+              "ÉXITO: El entrelazamiento cuántico con la dimensión idílica ha sido estabilizado.",
+            );
+          }
+        } else {
+          logMsg(
+            `Comando "${inputVal}" ejecutado, pero no hay variables materiales de acople directo en esta simulación.`,
+            false,
+          );
+        }
+
+        // Limpiar entrada
+        document.getElementById("terminal-input").value = "";
+      }
+
+      // Función para descargar el cuento original completo
+      function descargarTextoCompleto() {
+        const contenidoTexto = `EL PROCESADOR DE PALABRAS DE LOS DIOSES
+Autor: Stephen King
+
+A primera vista parecía un procesador de palabras Wang..., tenía un teclado Wang y un revestimiento Wang. Solamente cuando Richard Hagstrom le miró por segunda vez vio que el revestimiento había sido abierto (y no con cuidado, además; le pareció como si el trabajo se hubiera hecho con una sierra casera) para encajar en él un tubo catódico IBM ligeramente más grueso. Los discos de archivo que habían llegado con ese extraño bastardo no eran nada flexibles; eran tan duros como los disparos que Richard había oído de niño.
+
+-Por el amor de Dios, ¿qué es esto? -preguntó Lina, cuando él y Mr. Nordhoff lo trasladaron penosamente hasta su despacho. Mr. Nordhoff había sido vecino de la familia del hermano de Richard Hagstrom... Roger, Belinda y su hijo Jonathan.
+
+-Una cosa que construyó Jon -explicó Richard-. Dice Mr. Nordhoff que quería que yo tuviera. Parece un procesador de palabras.
+
+-Eso es -dijo Mr. Nordhoff. Tenía más de sesenta años y respiraba con dificultad-. Esto mismo fue lo que dijo que era, pobrecillo... ¿Cree que podríamos descansar un momento, Mr. Hagstrom? Estoy sin aliento.
+
+-No Faltaba más respondió Richard y llamó a su hijo, Seth, que estaba fabricando acordes extraños y átonos en su guitarra "Fender", abajo..., la habitación que Richard había destinado como "cuarto de estar" cuando lo había empapelado, se había transformado en "sala de ensayo" de su hijo-. Seth-gritó-. Ven a echarnos una mano.
+
+Abajo, Seth siguió arrancando acordes a su "Fender". Richard miró a Mr. Nordoff y se encogió de hombros, avergonzado e incapaz de disimularlo. Nordhoff hizo lo mismo como si quisiera decirle: ¡Los chicos! ¿Quién puede esperar nada bueno de ellos hoy en día? Excepto que ambos sabían que Jon, el hijo de su hermano loco... había sido estupendo.
+
+-Ha sido usted muy amable ayudándome con esto- dijo Richard.
+
+-¿Qué otra cosa puede hacer un viejo con el tiempo que le sobra? Y creo que es lo menos que puedo hacer por Jonny. Venía a recortarme el césped, gratis, ¿sabe? Quería pagarle, pero el muchacho no lo aceptó nunca. Era un gran chico... -Nordhoff seguía ahogándose-. ¿Podría darme un vaso de agua Mr. Hagstrom?.
+
+-Claro. Se lo fue a buscar él mismo cuando su mujer ni se movió de la cocina donde estaba leyendo una novelucha y comiendo galletas-. ¡Seth! -volvió a llamar-. Sube y ayúdanos ¿quieres?
+
+Pero Seth siguió tocando sus acordes amortiguados y feos en la "Fender" por lo que Richard estaba aún pagando.
+
+Invitó a Nordhoff a que se quedara a cenar, pero Nordhoff se excusó cortésmente. Richard lo aceptó, de nuevo avergonzado pero disimulándolo mejor esta vez. ¿Qué hace un tipo estupendo como tú con una familia como ésta?, le pregunto un día su amigo Bernie Epstein, y Richard sólo había podido mover la cabeza, sintiendo la misma embarazosa vergüenza que sentía ahora. Era un buen tipo, y ya ven, esto era lo que le había tocado..., una mujer gorda y aburrida que se sentía estafada por no tener lo mejor de la vida, que sentía que había apostado por un caballo perdedor (pero que era incapaz de atreverse a decirlo) y un hijo de quince años, nada comunicativo y que trabajaba lo menos posible en la misma escuela donde Richard enseñaba..., un hijo que tocaba horripilantes acordes en la guitarra, mañana, tarde y noche (sobre todo por la noche) y que parecía pensar que aquello le bastaría para salir adelante.
+
+-Bueno, ¿y qué me dice de una cerveza?- preguntó Richard. Se resistía a dejar marchar a Mr. Nordhoff..., quería oír más sobre Jon.
+
+-Una cerveza me encantaría- dijo Nordhoff, y Richard se lo agradeció.
+-Mangnífico- y se fue a buscar un par de "Buds".
+
+Su despacho estaba en un pequeño pabellón, más como un cobertizo, separado de la casa y, lo mismo que el cuarto de estar, se lo había arreglado él mismo. Pero, al contrario del cuarto de estar, éste era un lugar que consideraba propio...,un lugar donde podía aislarse de la forastera con la que se había casado y del extraño que había concebido.
+
+A lina, por supuesto, no le parecía bien que él tuviera un refugio personal, pero no lo había podido evitar..., había sido una de las pocas, pequeñas, victorias que él había conseguido obtener. Suponía que, en cierto modo, ella sí había apostado por un perdedor... Cuando se casaron, dieciséis años atrás, ambos creían que él escribiría novelas maravillosas y lucrativas y que no tardarían en circular en sendos "Mercedes-Benz". Pero la única novela que publicó no había sido lucrativa y los críticos no tardaron en decir que tampoco era buena. Lina había visto las cosas desde el mismo punto de vista que los críticos y esto había sido el principio de su distanciamiento.
+
+Así que las clases en la escuela superior, que ambos habían creído que no serían más que una escalera hacia la fama, la gloria y la riqueza, eran su principal fuente de ingresos desde hacía quince años..., una interminable escalera, se decía a veces. Pero jamás había abandonado su sueño. Escribía cuentos y algún que otro artículo. Era miembro, bien considerado, de la Hermandad de Autores. Ganaba unos 5.000 dólares extra todos los años, con su máquina de escribir, y por mucho que Lina protestara, aquello le daba derecho a su propio estudio.... especialmente dado que ella se negaba a trabajar.
+
+-Un sitio estupendo- dijo Nordhoff, contemplando la pequeña estancia con su abundancia de antiguos grabados en las paredes.
+
+El procesador bastardo estaba sobre la mesa con el CPU guardado debajo. La vieja "Olivetti" eléctrica de Richard había sido colocada, de momento, encima de uno de los ficheros.
+
+-Es lo que necesito -contestó Richard. Con la cabeza señaló el procesador-. ¿Cree que esto va a funcionar? Jon sólo tenía catorce años.
+
+-Es un poco raro, ¿verdad?
+
+-Ya lo creo- asintió Richard.
+
+-No conoce ni la mitad -rió Nordhoff-. Eché una mirada por detrás del vídeo. Algunos de los cables llevan impreso IBM, y algunos "Radio Shack". Ahí metido hay gran parte de un teléfono "Western Electric". Y, créalo o no, hay un pequeño motor procedente de un "Erector Set". - Sorbió la cerveza y dijo, reminiscente-: Quince. Acababa de cumplir quince. Un par de días antes del accidente...- Pasados unos segundos repitió, mirando la botella de cerveza-. Quince -pero lo dijo en voz baja.
+
+-Eso es. "Erector Set" fabrica un pequeño modelo eléctrico. Jon tenía uno, desde que era..., oh, desde los seis años. Se lo regalé un año por Navidad. Ya entonces le volvían loco las cosas mecánicas. Cualquier aparatito le encantaba, así que imagine lo que fue aquella caja de pequeños motores "Erector Set" para él. Le debió encantar. Lo guardó por más de diez años. Pocos niños lo hacen, Mr. Hagstrom.
+
+-Es verdad -asintió Richard pensando en la cantidad de cajas de juguetes de Seth que había tirado en aquellos años..., rotos, olvidados, destrozados por el placer de destrozar. Miró el procesador de palabras-. Entonces seguro que no funciona.
+
+-No lo diga hasta que lo haya probado -advirtió Nordhoff-. El muchacho era lo más parecido a un genio electrónico.
+
+-Creo que está exagerando. Sé que era hábil con la mecánica, y que ganó el premio de la Feria Estatal de la Ciencia, cuando estaba en sexto grado...
+
+-Compitiendo con muchachos mucho mayores que él..., alguno de ellos de la Escuela Superior. Por lo menos esto fue lo que dijo su madre.
+
+-Es cierto. Todos estuvimos muy orgullosos de él. Pero n era exactamente verdad. Richard se había sentido orgulloso, y la madre de Jon también; al padre del muchacho le importaba un bledo.
+
+-Pero una cosa son los proyectos de la feria de la Ciencia y otra construir tu propia máquina de palabras... -se encogió de hombros.
+
+Nordhoff dejó su cerveza:
+
+-Allá por los cincuenta, un chico fabricó un propulsor atómico con dos latas de sopa y un equipo eléctrico por valor de cinco dólares. Jon me lo contó. También me dijo que había un chico en alguna ciudad rural de Nuevo México que descubrió los taquiones... partículas negativas que por lo visto pueden viajar hacia atrás a través del tiempo..., en 1954. Y un niño de Waterbury, Connecticut, de once años, que fabricó una bomba con el plástico de arrancó de las cartas de una baraja. Con ella voló una caseta de perro, vacía. Los chicos raros, a veces. Sobre todo los genios. Le sorprendería.
+
+-A lo mejor. Puede que me sorprenda.
+
+-En Todo caso, era un muchacho estupendo.
+
+-Usted le quería un poco ¿verdad?
+
+-Le quería mucho, Mr. Hagstrom -confesó Nordhoff-. Era realmente estupendo.
+
+Y Richard pensó en lo extraño que era..., su hermano, que había sido un verdadero desastre desde la niñez, había encontrado una mujer magnífica y un hijo inteligente. El mismo, que siempre había tratado de ser amable y bueno, (lo que podía significar "bueno" en este mundo de locos) se había casado con Lina que se hizo una mujer silencio, desastrada, y con ella había tenido a Seth. Mirando ahora el rostro honrado, sincero y cansado de Nordhoff, se encontró preguntándose cómo había podido ocurrir y cuánto había sido por su culpa, como resultado natural de su propia y callada debilidad.
+
+-Sí -dijo Richard- realmente lo era.
+
+-No me sorprendería que esto funcionara -comentó Nordhoff-. No me sorprendería nada.
+ Y después de que Nordhoff se fuera, Richard Hagstrom había enchufado el procesador y lo había puesto en marcha. Oyó un zumbido, y esperó a ver si las letras IBM aparecían en la pantalla. No aparecieron. En cambio, misteriosamente, como una voz de la tumba, de la oscuridad subieron unas palabras, fantasmas verdes: ¡FELIZ CUMPLEAÑOS, TÍO RICHARD! JON.
+
+-¡Cristo! -murmuró Richard cayéndose sentado. El accidente que había matado a su hermano, su esposa y su hijo, había ocurrido dos semanas antes...Regresaban de una excursión, y Roger estaba borracho. Estar borracho era algo perfectamente ordinario en la vida de Roger Hagstrom. Pero esta vez la suerte le había vuelto la espalda y había conducido su destartalado y viejo coche hasta el borde de un precipicio. Se estrelló y ardió. Jon tenía catorce años, no, quince. Quince recién cumplidos, dos días antes del accidente, dijo el viejo. Tres años más y se hubiera liberado de aquel pedazo de oso estúpido. Su cumpleaños... y el mío poco después.
+
+Dentro de una semana. El procesador de palabras había sido el regalo de cumpleaños de Jon. Esto empeoraba la cosa. Richard no sabía bien por qué, o cómo, pero así era. Alargó la mano para apagar la pantalla, pero la retiró al momento.
+
+Un chico fabricó un propulsor atómico con dos latas de sopa y piezas de coche, eléctricas, por valor de cinco dólares.
+
+Sí, claro, y las cloacas de la ciudad de Nueva York están llenas de cocodrilos y las F.A. de USA guardan el cuerpo congelado de un extraterrestre en alguna parte de Nebraska. Cuéntame algo más. ¡Trolas! Pero quizás es que hay algo que no quiero saber con seguridad.
+
+Se levantó, pasó por detrás y miró el vídeo a través de las rendijas. Sí, tal como había dicho Nordhoff. Cables marcados RADIO SHACK MADE IN TAIWAN. Cables marcados WESTERN ELECTRIC y WETREX y ERECTOR SET, con la r de la marca metida en el pequeño círculo y vio algo más también, algo que se le había escapado a Nordhoff, o que no había querido mencionar. Había un transformador de tren Lionel, envuelto en alambres como la novia de Frankenstein.
+
+-¡Cristo! -repitió riendo, pero al borde de las lágrimas-. Cristo, Jonny, ¿qué creíste que estabas haciendo? Pero también conocía esta respuesta. Había soñado y hablado de que llevaba años deseando poseer un procesador de palabras, y cuando la risa de Lina se hizo demasiado sarcástica para poder soportarla, lo había comentado con Jon:
+
+-Podría escribir más de prisa, repasar y corregir más de prisa, y producir más- recordó habérselo contado a Jon el pasado verano...
+
+El muchacho le había mirado gravemente, con sus ojos azul claro, inteligentes, pero siempre cuidadosamente cautos, agrandados por los cristales de sus gafas.
+
+-Sería estupendo..., realmente estupendo.
+
+-¿Y por qué no te compras uno, tío Rich?
+
+-No los regalan precisamente -contestó Richard sonriendo-. El modelo "Radio Shack" cuesta cerca de tres mil. De ahí puedes ir subiendo hasta llegar al de dieciocho mil dólares.
+
+-Bueno, a lo mejor te hago uno algún día- había dicho Jon.
+
+-A lo mejor- le había contestado Richard dándole una palmada en la espalda. Y hasta que llegó Nordhoff, no había vuelto a pensar en aquello.
+
+Cables de la tienda para aficionados a los modelos eléctricos. Un transformador de tren Lionel. ¡Cristo!
+
+Volvió a la parte delantera dispuesto a apagarlo, como si intentar escribir algo y fracasar, fuera algo así como mancillar lo que su frágil y delicado (predestinado) sobrino había dispuesto.
+
+Por el contrario, apretó el botón EXECUTE en el tablero. Un estremecimiento extraño recorrió su espinazo al hacerlo...EXECUTE era una extraña palabra de que servirse, si uno lo pensaba un poco. No era una palabra que pudiera asociarse con la escritura; era una palabra que asociaba con cámaras de gas y sillas eléctricas..., y quizás con coches viejos y destartalados saltando fuera de las carreteras.
+
+EXECUTE
+
+El aparato zumbaba con más ruido que el que hacían cualquiera de los que había oído cuando los contemplaba en los escaparates, en realidad casi rugía. ¿Qué hay en la sección de memoria, JON? Se preguntó- ¿Muelles? ¿Transformadores Lionel puestos en fila? ¿Latas de sopa? Volvió a recordar los ojos de Jon, su rostro pálido y delicado. ¿No era extraño, quizás incluso morboso, tener celos del hijo de otro hombre?.
+
+Pero debió haber sido mío. Lo sabía..., y creo que él también lo sabía. Luego estaba Belinda, la esposa de Roger. Belinda, que llevaba gafas de sol incluso en los días nublados, de las grandes, porque las marcas alrededor de los ojos tienen la mala costumbre de extenderse. Pero, a veces la miraba, sentada quieta y vigilante a la sombra de la risa escandalosa de Roger, y pensando también casi lo mismo: Debía de haber sido mía.
+
+Era un pensamiento espantoso, porque ambos hermanos habían conocido a Belinda en la escuela superior y ambos habían salido con ella. ËL y Roger se llevaban dos años de diferencia y Belinda estaba perfectamente entre los dos, un año mayor que Richard y un año más joven que Roger. Richard había sido el primero en salir con la muchacha que con el tiempo iba a ser madre de Jon. Luego se había interpuesto Roger, Roger que era mayor que ella, y más fuerte, y que siempre conseguía lo que quería. Roger que era capaz de lastimar si uno trataba de cruzarse en su camino. Tuve miedo. Tuve miedo y dejé que se me escapara. ¡Fue tan sencillo! Que Dios me valga, creo que sí. Me gustaría pensar que ocurrió de otro modo, pero tal vez es mejor no mentirse respecto a cosas como la cobardía. Y la vergüenza.
+
+Y si aquello era verdad..., si Lina y Seth hubieran pertenecido al sinvergüenza de su hermano, y si belinda y Jon hubieran sido suyos, ¿qué demostraba? ¿Y cómo una persona bien pensante podía entretenerse con semejantes absurdos, semejantes locuras? ¿Se rió? ¿Gritó? ¿Se pegó un tiro por su cobardía?
+
+No me sorprendería que esto funcionara. No me sorprendería nada.
+
+EXECUTE
+
+Sus dedos se movieron ágiles sobre el teclado. Miró la pantalla y vio esas letras flotando, verdes, sobre la superficie de la pantalla.
+
+MI HERMANO ERA UN BORRACHO INDECENTE.
+
+Flotaban allí, delante de él, y Richard recordó de pronto un juguete que había tenido de pequeño. Se llamaba Ocho Bolas Mágicas. Se le formulaba una pregunta que podía contestarse con sí o con no, y entonces se hace funcionar el Ocho Bolas Mágicas para ver lo que tenía que decir sobre la pregunta... Sus respuestas eran una farsa, pero en cierto modo atractivamente misteriosas, decían cosas como ES CASI SEGURO, YO NO PENSARÍA EN ELLO, y VUELVE A PREGUNTARLO.
+
+Roger estaba celoso del juguete y por fín, un día, después de obligar a Richard a que se lo regalara, Roger lo había tirado contra la acera con tanta fuerza como pudo y lo rompió. Luego se había reído. Ahora, sentado aquí, escuchando el extraño ruido del interior del aparato que Jon había construido, Richard recordó cómo se había desplomado en la acera, llorado, incapaz de creer que su hermano hubiera podido hacerle tal cosa.
+
+Nene llorón, nene llorón, mirad al nene llorón -se había burlado Roger-. No era otra cosa que un juguete barato, de mierda, Richie. Fíjate no había más que un montón de letras y mucho agua.
+ -¡VOY A CONTARLO! -había chillado Richard con todas sus fuerzas. Le dolía la cabeza. Tenía la nariz taponada por tantas lágrimas de desesperación-. ¡CONTARÉ LO QUE HAS HECHO, ROGER! SE LO CONTARÉ A MAMÁ.
+
+-Si lo cuentas te romperé el brazo- le amenazó Roger, y en su sonrisa glacial Richard vio que lo decía en serio. No lo contó.
+
+MI HERMANO ERA UN BORRACHO INDECENTE.
+
+Bueno, montado misteriosamente o no, la pantalla quedaba escrita. Si era o no capaz de retener información, quedaba por ver, pero el empalme que había hecho Jon de un tablero Wang a una pantalla IBM, había funcionado. No creía que fuera culpa de Jon el hecho de que, por coincidencia, despertara en él desagradables recuerdos.
+
+Miró a su alrededor y sus ojos se fijaron en la única fotografía que había allí y que él no había elegido ni le gustaba. Era un retrato de Lina, su regalo de Navidad de dos años atrás. Quiero que la cuelgues en tu despacho, le había dicho y, naturalmente, lo había hecho así. Suponía que era una forma de vigilarle cuando ella no estuviera. NO te olvides de mí, Richard. Estoy aquí. Puede que apostara por un caballo perdedor, pero todavía estoy aquí. Y será mejor que no lo olvides. El retrato con su colorido artificial no hacía juego con los grabados de Whistler, Homer y N.C. Wyeth. Los ojos de Lina estaban entrecerrados, sus gruesos labios formaban algo que no acababa de ser una sonrisa. Sigo aquí, Richard, le decía aquella boca. Y que no se te olvide.
+ Tecleo: LA FOTO DE MI MUJER ESTÁ COLGADA EN LA PARED OESTE DE MI DESPACHO.
+
+Contempló las palabras y le gustaron tan poco como la propia fotografía. Apretó el botón DELET. Las palabras desaparecerían. Ahora ya no quedaba nada en la pantalla excepto el firme latido del cursor. ;miró hacia la pared y vio que la fotografía de su mujer también había desaparecido.
+
+Permaneció sentado allí, durante un buen rato..., por lo menos así se lo pareció..., mirando la pared donde había estado la fotografía. Lo que finalmente le sacó del atontamiento producido por el shock de absoluta incredulidad, fue el olor del CPU..., un olor que recordaba las Ocho Bolas Mágicas que Roger le había roto porque no era suyo. El olor era del fluido del transformador del tren eléctrico. Cuando se olía había que desenchufarlo rápidamente para que el aparato pudiera enfriarse.
+
+Y así lo haría.
+
+Dentro de un minuto.
+
+Se levantó y anduvo hasta la pared sobre unas piernas que no sentía. Pasó la mano por el revestimiento "Armstrong" de la pared. La fotografía había estado allí, sí, precisamente aquí. Pero ya no estaba, y el clavo en el que estaba colgada también se había ido, y no había rastro de ningún agujero donde él había atornillado el clavo en el revestimiento.
+
+Ido.
+
+El mundo se le volvió gris de pronto y dio unos traspiés hacia atrás, creyendo, vagamente, que se iba a desmayar. Se contuvo, sombrío, hasta que todo volvió a enfocarse de nuevo.
+
+Recorrió con la vista desde el lugar vacío, donde había estado antes la fotografía de Lina, al procesador que su difunto sobrino había logrado componer.
+
+Le sorprendería, oía mentalmente a Nordhoff diciéndole: Le sorprendería, le parecería sorprendente, oh, sí, enterarse de que un niño, en los años cincuenta, pudiera descubrir partículas que viajaban hacia atrás en el tiempo, le sorprendería lo que el genio de su sobrino era capaz de hacer con un montón de elementos desparejados, unos cables y unas piezas eléctricas. Le sorprendería sentir que se está volviendo loco.
+
+El olor del transformador era cada vez más intenso, mas acusado y podía ver unas volutas de humo que salían de la envoltura junto a la pantalla. También el ruido del CPU era más fuerte. Iba siendo hora de desconectarlo... Por listo que hubiera sido Jon, aparentemente no había tenido tiempo de solucionar todos los tropiezos de aquel loco aparato.
+
+Pero ¿sabía acaso que iba a hacer aquello?
+
+Sintiéndose como un ser quimérico, Richard volvió a sentarse ante la pantalla y escribió:
+ LA FOTOGRAFÍA DE MI MUJER ESTÁ EN LA PARED.
+
+Lo leyó volvió a mirar el teclado, y luego apretó el botón: EXECUTE.
+
+Miró la pared.
+
+La fotografía de Lina volvía a estar otra vez donde había estado siempre.
+
+-Jesús -musitó-. Cristo Jesús.
+
+Se pasó la mano por la mejilla, miró el teclado (ahora no habia nada excepto el cursor) y escribió:
+
+EL SUELO ESTÁ VACIÓ.
+
+Luego, apretó el botón INSERT, y volvió a escribir:
+
+EXCEPTO POR DOCE MONEDAS DE ORO DE VEINTE DÓLARES EN UNA PEQUEÑA BOLSA DE ALGODÓN.
+
+Apretó EXECUTE.
+
+Miró al suelo donde había, ahora, una pequeña bolsa de algodón, blanco, con un cordón que le cerraba. Sobre la bolsa y escrito en tinta negra, algo descolorida, se leía WELLS FARGO.
+
+-Santo Dios -se oyó decir en una voz que no era suya- Santo Dios, Santo Dios...
+
+Hubiera podido seguir invocando el nombre del Salvador por unos minutos más, o por una horas, si el procesador de palabras no le hubiera reclamado insistentemente con su bip bip. Escrito en la parte alta de la pantalla se leía la palabra SOBRECARGA.
+
+Richard lo apagó todo precipitadamente y abandonó el despacho como si le persiguieran todos los demonios del infierno. Pero antes de salir recogió la bolsita de algodón y se la guardó en el bolsillo del pantalón.
+
+Cuando llamó a Nordhoff aquella noche, soplaba un helado viento de noviembre que parecía un lamento de gaitas por entre los árboles. El grupo de Seth esta abajo, destrozando una melodía de Bob Seger. Lina había ido a Nuestra señora del Perpetuo Socorro a jugar bingo.
+ -¿Funciona el aparato?- preguntó Nordhoff.
+
+-Funciona perfectamente -contestó Richard. Metió la mano en el bolsillo y sacó una moneda. Era pesada..., más pesada que un reloj "Rolex". En una de las caras había un águila de perfil recortado, en relieve, junto con la fecha 1871-. Funciona de un modo increíble.
+
+-Lo creo -dijo Nordhoff impasible-. Era un muchacho muy inteligente y le quería a usted mucho, Mr. Hagstrom. Pero tenga cuidado. Un chico no es más que un chico, listo o no, y el amor puede estar mal dirigido. ¿Entiende lo que quiero decirle?.
+
+Richard no entendía nada. Sentía calor y estaba febril. El periódico de aquel día decía que el precio del oro en el mercado era de 514 dólares la onza. Las monedas habían pesado una media de 4.5 onzas cada una, en su balanza postal. Al precio del mercado, aquello sumaba 27.756 dólares. Sospechó que eso era solamente la cuarta parte de lo que podía sacar si vendía las monedas como monedas.
+`;
+
+        const blob = new Blob([contenidoTexto], {
+          type: "text/plain;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "El_Procesador_de_Palabras_de_los_Dioses_Stephen_King.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        logMsg(
+          "DESCARGA EXITOSA: El archivo del cuento se ha descargado a tu equipo.",
+        );
+      }
+    </script>
+  </body>
+</html>
